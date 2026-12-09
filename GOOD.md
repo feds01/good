@@ -1,6 +1,6 @@
 # good
 
-`good` is golangci-lint v2.14.0 plus a few fixes, built as a binary named `good`.
+`good` is golangci-lint v2.15.0 plus a few fixes, built as a binary named `good`.
 The module path is unchanged (`github.com/golangci/golangci-lint/v2`) so each patch stays upstreamable.
 
 ## What is patched
@@ -40,7 +40,7 @@ The module path is unchanged (`github.com/golangci/golangci-lint/v2`) so each pa
 - forbidigo: no `go/printer` for identifiers and selectors (`go.mod` replace of
   `github.com/ashanbrown/forbidigo/v2` with `feds01/forbidigo`).
 - revive: the rules reuse the type information golangci-lint already computed (`go.mod` replace of
-  `github.com/mgechev/revive` with `feds01/revive`, branch `use-pass-types`). revive no longer type-checks
+  `github.com/mgechev/revive` with `feds01/revive`, branch `use-pass-types-v1.17.1`). revive no longer type-checks
   each package a second time, so `time-naming`, `var-declaration`, the `errorf` check on `t.Error(fmt.Sprintf(...))`
   and `context-keys-type` give the same result in `-trimpath` and regular builds.
   Like the other typed linters, revive does not run on a package that fails to type-check (a `typecheck` issue is
@@ -48,8 +48,6 @@ The module path is unchanged (`github.com/golangci/golangci-lint/v2`) so each pa
 - Deterministic output: issues are put in a total order before the processors that keep the first of several issues
   (`uniq-by-line`, `max-same-issues`, ...), `SortResults` breaks ties on linter, text and severity, and the summary
   lines no longer follow map order, so identical runs print identical JSON, cold or warm.
-  - canonicalheader no longer reports nothing on a package that uses both `http.Header` and `ResponseWriter.Header()`,
-    which depended on map order (`go.mod` replace of `github.com/golangci/canonicalheader` with `feds01/canonicalheader`).
   - Of several issues on one line, `uniq-by-line` keeps one from a real linter (first by name), else a formatter, else
     nolintlint; then the leftmost. A formatter never hides a real issue, because `max-per-file-from-linter` would drop it.
   - With limits (`max-same-issues`, `max-issues-per-linter`) the issues kept are the first N in file order, where stock
@@ -79,7 +77,7 @@ The tarballs are reproducible: `scripts/build-dist.sh <sha>` on any machine give
 
 ```sh
 go test ./internal/... ./pkg/...
-# same issues as upstream v2.14.0 on a repo:
+# same issues as upstream v2.15.0 on a repo:
 good run --output.json.path=good.json --max-issues-per-linter=0 --max-same-issues=0
 golangci-lint run --output.json.path=stock.json --max-issues-per-linter=0 --max-same-issues=0
 # rename fix: from a subdirectory of a branch that moved files into it

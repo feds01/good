@@ -8,30 +8,67 @@ If you value it, consider supporting us, we appreciate it!
 
 <!-- START --->
 
+### v2.15.0
+
+_Released on 2026-10-16_
+
+1. Linters new features or changes
+   * `errcheck`: from 1.20.0 to 1.30.0
+   * `exhaustive`: from 0.13.0 to 0.15.0 (⚠️ changes)
+   * `gocognit`: from 1.2.1 to 1.3.0
+   * `golines`: from 0.15.0 to 0.16.0
+   * `govet-modernize`: from 0.50.0 to 0.52.0
+   * `loggercheck`: from 0.12.0 to 0.13.0
+   * `predeclared`: from 0.2.2 to 0.3.0
+   * `wrapcheck`: from 2.12.0 to 2.13.0
+2. Linters bug fixes
+   * `bidichk`: from 0.3.3 to 0.3.4
+   * `canonicalheader`: from a25c71c521f6 to e18e5c5a078f
+   * `gofumpt`: improve deprecation logs
+   * `gosec`: improve concurrency default value
+   * `iface`: from 1.5.1 to 1.5.3
+   * `paralleltest`: from 1.0.15 to 1.0.16
+   * `revive`: from 1.17.0 to 1.17.1
+   * `revive`: the rules `context-keys-type`, `errorf`, `modifies-value-receiver`, `range-val-address`, `string-of-int`, `time-equal`, `time-naming`, `unexported-return`, `unhandled-error`, `var-declaration` are working (less randomly).
+   * `rowserrcheck`: from c5f79b8a11ba to e0740d52dee8
+   * `staticcheck`: from 0.8.1 to 0.8.2
+3. Bug fixes
+   * fix: compute custom version hash with module versions
+   * fix: env vars loading (related to `revive`)
+
+⚠️ Changes of the `exhaustive` linter:
+- The replaced options still exists, and partially works, but they are deprecated.
+- The options `explicit-exhaustive-switch` and `explicit-exhaustive-map` have been replaced by `explicit-exhaustive`.
+- The `check` the value `map` has been replaced by `mapliteral`.
+- The option `ignore-enum-members` (string) has been replaced by `ignore-constants` (slice).
+- The option `ignore-enum-types` (string) has been replaced by `ignore-types` (slice).
+- New report messages.
+- The linter is a now a "slow" linter.
+
 ### v2.14.0
 
-_Released on 2026-09-23_
+_Released on 2026-09-24_
 
 1. Bug fixes
    * fix: cache of facts reloading
 2. Linters new features or changes
+   * `bodyclose`: from 73d1f95b84b4 to 857993a2939c (new directive `handled`)
    * `exhaustive`: from 0.12.0 to 0.13.0
-   * `exhaustruct`: from 5.0.3 to 5.2.0 (new option: `allow-empty-blank-assignments`)
+   * `exhaustruct_v5`: from 5.0.3 to 5.2.0 (new option: `allow-empty-blank-assignments`)
    * `go-check-sumtype`: from 0.3.1 to ae6904d28606
    * `gocritic`: from 0.14.4 to 0.15.0
-   * `gofumpt`: from v0.11.1 to 0.12.0
+   * `gofumpt`: from 0.11.0 to 0.12.0
    * `gomoddirectives`: from 0.9.0 to 0.10.0
-   * `gosec`: from 2.28.0 to 2.29.0 (re-enable G407)
+   * `gosec`: from 2.28.0 to 2.29.0 (re-enable `G407`)
    * `govet-modernize`: from 0.49.0 to 0.50.0
    * `loggercheck`: from 0.11.0 to 0.12.0
-   * `revive`: from 1.15.0 to 1.17.0 (new rule: `use-slices-concat`)
+   * `revive`: from 1.15.0 to 1.17.0 (new rules: `marshal-receiver`, `multiline-if-init`, `use-slices-concat`)
    * `tagliatelle`: from 0.7.2 to 0.8.0
 3. Linters bug fixes
    * `fatcontext`: from 0.10.0 to 0.10.1
    * `flock`: from 0.13.0 to 0.13.1
    * `godoclint`: from 0.11.2 to 0.11.4
-   * `protogetter`: from 0.3.21 to 1.0.0
-   * `protogetter`: from 1.0.0 to 1.0.1
+   * `protogetter`: from 0.3.21 to 1.0.1
    * `recvcheck`: from 0.3.0 to 0.3.1
    * `tagalign`: from 1.4.3 to 1.4.4
 
@@ -84,7 +121,7 @@ _Released on 2026-08-19_
 4. Linters bug fixes
    * `clickhouse-go-linter`: from 1.2.0 to 1.2.1
    * `errname`: from 1.1.1 to 1.1.2
-   * `exhaustruct`: from 5.0.2 to 5.0.3
+   * `exhaustruct_v5`: from 5.0.2 to 5.0.3
    * `funcorder`: add missing `Function` field
    * `ginkgolinter`: from 0.23.0 to 0.23.1
    * `gocheckcompilerdirectives`: from 1.3.0 to 1.4.0
