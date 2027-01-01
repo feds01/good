@@ -4,7 +4,7 @@
 # usage: scripts/build-dist.sh <commit> [outdir] [os/arch ...]
 #
 # Writes <outdir>/good-<sha12>-<os>-<arch>.tar.gz (one `good` binary each) and <outdir>/checksums.txt.
-# Defaults: outdir=dist, targets linux/amd64 darwin/arm64 darwin/amd64.
+# Defaults: outdir=dist, targets linux/amd64 linux/arm64 darwin/arm64 darwin/amd64.
 #
 # main.version must differ per commit: golangci-lint salts its lint cache with it, so a constant
 # version string over changing code would serve stale cache entries.
@@ -27,7 +27,7 @@ else
 fi
 targets=("$@")
 if [ "${#targets[@]}" -eq 0 ]; then
-  targets=(linux/amd64 darwin/arm64 darwin/amd64)
+  targets=(linux/amd64 linux/arm64 darwin/arm64 darwin/amd64)
 fi
 
 mkdir -p "$outdir"
